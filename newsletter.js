@@ -10,12 +10,17 @@ const newsletterMarkup = `<div class="nl-shell" lang="ko"><main id="main" class=
 <section class="author-section" aria-labelledby="service-title"><h3 id="service-title">Military Service</h3><article class="author-entry"><div class="author-entry-heading"><h4>Republic of Korea Marine Corps</h4><span>2017.06 — 2019.03</span></div><p>Combat Engineer · Sergeant. 분대장으로 10명 규모의 팀을 이끌며 작업 계획과 실행을 조율했습니다.</p></article></section>
 </section></main><footer class="nl-footer"><div><strong>© 2026 Sean의 개발 노트</strong></div></footer></div>`;
 function initializeNewsletter(root) {
+ const toggle=document.createElement('button'),posts=root.querySelector('.nl-posts');
+ toggle.className='view-toggle';toggle.type='button';root.querySelector('.nl-tabs').append(toggle);
+ let cards=false;try{cards=localStorage.getItem('profile-view')==='card'}catch{}
+ function view(){posts.classList.toggle('cards',cards);toggle.textContent=cards?'☰ List':'⊞ Card';toggle.hidden=activeTab==='about'}
+ toggle.onclick=()=>{cards=!cards;try{localStorage.setItem('profile-view',cards?'card':'list')}catch{}view()};
  let activeTab='reflections', category='전체', tag='', query='';
  const panel=root.querySelector('.nl-post-panel'), author=root.querySelector('.nl-author');
- function render(){
+ function render(){view();
   const localizedPosts=newsletterPosts.map(p=>window.portfolioLanguage==='en'?{...p,...p.en}:p);
   const filtered=localizedPosts.filter(p=>(activeTab==='projects'?p.category==='Projects':p.category!=='Projects')&&(category==='전체'||p.category===category)&&(!tag||p.tag===tag)&&(`${p.title} ${p.excerpt} ${p.category} ${p.tag}`.toLowerCase().includes(query)));
-  root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<a class="nl-post" href="${p.path}"><span class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}"><span class="nl-post-category">${p.category}${p.series?` · Brixcon ${window.portfolioLanguage==='en'?'series · Part '+p.series.part:'시리즈 · '+p.series.part+'편'}`:''}</span><strong>${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta">${p.published ? (window.portfolioLanguage==='en'?'Published':'발행됨') : translateCopy('초안 · 발행 전')} <span>·</span> #${p.tag}</span></span><span class="nl-art nl-art-${p.art}" aria-hidden="true"><span>${p.label}</span><b>${p.art==='slack'?'# ↗':p.art==='http'?'⇄':p.art==='portfolio'?'Aa.':'{ }'}</b><small>SEAN’S DEVELOPMENT NOTES</small></span></a>`).join('');
+  root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<a class="nl-post" href="${p.path}"><span class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}"><span class="nl-post-category">${p.category}${p.series?` · Brixcon ${window.portfolioLanguage==='en'?'series · Part '+p.series.part:'시리즈 · '+p.series.part+'편'}`:''}</span><strong>${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta">${p.published ? (window.portfolioLanguage==='en'?'Published':'발행됨') : translateCopy('초안 · 발행 전')} <span>·</span> #${p.tag}</span></span><span class="nl-art note-art" style="background-image:url(/note-${p.art}.svg)" aria-hidden="true"></span></a>`).join('');
   root.querySelector('.nl-empty').hidden=filtered.length>0;
   root.querySelector('.nl-results').textContent=window.portfolioLanguage==='en'?`${filtered.length} post${filtered.length===1?'':'s'}`:`${filtered.length}개의 글`;
   root.querySelectorAll('[data-nl-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nlCategory===category)));

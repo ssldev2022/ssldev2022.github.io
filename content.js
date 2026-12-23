@@ -95,7 +95,8 @@ const portfolioPosts = [
           ]
         ]
       ]
-    }
+    },
+    "published": true
   },
   {
     "path": "projects/slack-integration/",
@@ -275,7 +276,8 @@ const portfolioPosts = [
           ]
         ]
       ]
-    }
+    },
+    "published": true
   },
   {
     "path": "reflections/making-importance-understood/",
@@ -344,6 +346,7 @@ const portfolioPosts = [
           ]
         ]
       ]
-    }
+    },
+    "published": true
   }
 ];
