@@ -425,5 +425,200 @@ const portfolioPosts = [
       "id": "hci",
       "part": 1
     }
+  },
+  {
+    "path": "projects/irix-scope/",
+    "category": "Projects",
+    "tag": "IRIX",
+    "series": {
+      "id": "irix",
+      "part": 1
+    },
+    "published": true,
+    "art": "irix-scope",
+    "title": "보이는 범위",
+    "excerpt": "보고서에서 고객사 하나를 고르는 일과 그 고객사로 로그인하는 일은 화면에서 어떻게 달라야 할까?",
+    "body": "IRIX는 여러 고객사의 마케팅 업무를 한곳에서 관리하려고 만든 직원용 웹앱이다. 대시보드에서 방문과 문의를 보고, CRM에서 상담 메모와 다음에 할 일을 확인한다. 지금은 가상 데이터로 이 흐름을 시험하고 있다.",
+    "sections": [
+      [
+        "고객사를 고르고 CRM을 열어 봤다",
+        [
+          "대행사 직원이 A사의 월간 보고서를 보고 있다. 그때 B사에서 전화가 오면 CRM을 열고 바로 B사의 지난 상담을 찾아야 한다. 보고서에서 A사를 골랐다는 이유로 B사의 전화 기록까지 사라지면 곤란하다.",
+          "이번에는 A사 담당자가 자기 회사의 보고서를 보고 있다고 하자. 첫 화면의 그래프는 직원이 본 것과 똑같다. 그런데 CRM을 열었을 때 B사 이름이 검색 결과에 한 줄이라도 뜨면 안 된다."
+        ]
+      ],
+      [
+        "필터는 보고서에만, 역할은 앱 전체에 적용했다",
+        [
+          "직원 화면에서 고객사를 고르면 보고서의 조회 조건만 바뀐다. 고객사 역할로 들어가면 서버에서 그 회사의 데이터만 골라 대시보드와 CRM을 구성한다. 다른 회사를 선택할 수 없도록 고객사 선택란도 고정했다.",
+          "이 차이를 확인하려고 테스트 계정을 여러 개 오가는 대신, 권한이 있는 관리자가 직접 고객사 화면으로 전환할 수 있게 했다. 고객사를 고르기 전에 창을 닫으면 원래 보던 화면에 그대로 남는다."
+        ]
+      ],
+      [
+        "전환 전후에 적은 메모를 분리했다",
+        [
+          "직원 화면에서 메모 하나를 적고 고객사 화면으로 넘어간다. 방금 적은 글이 그대로 보인다면 어느 역할로 쓴 메모를 지금 보고 있는 걸까.",
+          "직원용 샘플에서는 같은 브라우저 탭에서도 로그인 세션과 역할, 고객사에 따라 변경 내용을 나눠 보관한다. 다른 직원과 공유되는 업무 기록은 아직 없다. 실제 기록을 저장할 때는 누가 로그인했는지와 그때 어느 회사의 어떤 역할로 작업했는지를 함께 남길 계획이다."
+        ]
+      ]
+    ],
+    "en": {
+      "title": "Who Gets to See What",
+      "excerpt": "A report filter and a client account can show identical charts. What happens when you open the CRM?",
+      "body": "I’m building IRIX for a marketing team that works with several clients. The dashboard shows visits and inquiries. The CRM holds notes and follow-up tasks. I use sample data to test how people move between the two.",
+      "sections": [
+        [
+          "Open the CRM while looking at a report",
+          [
+            "An agency employee is reviewing Company A’s monthly report when Company B calls. They need B’s last conversation at hand. Filtering the report to A shouldn’t hide B’s history in the CRM.",
+            "Now imagine someone from Company A looking at the same chart. When they open the CRM, even a single search result naming Company B would be out of place."
+          ]
+        ],
+        [
+          "A filter belongs to a report. A role travels across pages.",
+          [
+            "For staff, picking a client changes the report query. In client mode, the server builds both pages from that client’s data alone. The client selector stays fixed.",
+            "I added a role switcher for authorized managers to try the client view without signing in again. Closing the picker before choosing a client leaves the previous view intact."
+          ]
+        ],
+        [
+          "Keeping sample notes separate",
+          [
+            "Write a note in staff mode, then switch to a client view. If the note follows you, whose view are you actually testing?",
+            "The staff demo separates edits within a tab by login session, role and client. These notes aren’t shared with colleagues. When we introduce persistent records, I plan to keep both the identity of the person who signed in and the role and client they were working under."
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "path": "projects/irix-approval/",
+    "category": "Projects",
+    "tag": "IRIX",
+    "series": {
+      "id": "irix",
+      "part": 2
+    },
+    "published": true,
+    "art": "irix-approval",
+    "title": "승인의 유효기간",
+    "excerpt": "내일 아침으로 예약한 글에서 오늘 밤 제목 한 줄을 고치면 어떻게 될까?",
+    "body": "“예약 전에 확인할 세 가지”라는 제목으로 검수를 마쳤다고 하자. 예약까지 걸어 둔 뒤 누군가 제목을 “예약하면 무조건 받을 수 있는 세 가지”로 고친다. 본문은 한 글자도 바뀌지 않았다.",
+    "sections": [
+      [
+        "키워드 열 개로 시작하는 작성 화면을 만들었다",
+        [
+          "IRIX의 자동 블로그 체험판에서는 고객사를 고르고 한 번에 키워드를 열 개까지 넣는다. 준비해 둔 주제에는 예시 원고가 나오고 처음 보는 주제에는 채워야 할 자리가 표시된 틀이 나온다. AI로 원고를 생성하거나 외부 블로그에 발행하는 단계는 연결하지 않았다.",
+          "한 번에 여러 편을 열어 두면 어느 글을 어디까지 봤는지 헷갈린다. 원고마다 검토할 부분이 있는지, 승인을 받았는지, 언제 내보내기로 했는지 표시했다. 예약은 화면에서만 시험한다."
+        ]
+      ],
+      [
+        "제목과 본문이 그대로면 예약도 그대로 둔다",
+        [
+          "저장 버튼을 누를 때마다 예약을 지우면 검토하러 들어왔다가 무심코 저장한 사람도 시간을 다시 잡아야 한다. 그래서 저장할 제목과 본문을 이전 값과 먼저 비교한다.",
+          "둘 다 같으면 아무것도 바꾸지 않는다. 한 글자라도 달라지면 승인과 예약 시각을 함께 지운다. 오탈자도 예외가 없다. 가격의 0 하나를 지운 게 오탈자 수정인지 가격 변경인지 프로그램은 모른다."
+        ]
+      ],
+      [
+        "같은 원고를 복사해 두고 두 글의 상태를 확인했다",
+        [
+          "예약한 글을 복사하면 같은 고객사에 제목과 본문이 똑같은 글이 두 편 생긴다. 테스트에서는 원래 글은 예약을 유지하고 복사본에만 중복 표시가 붙는지 확인했다. 그다음 원래 글을 고쳐 승인과 예약이 모두 풀리는지도 봤다.",
+          "첫 예시의 ‘무조건’은 자동 검사에서 걸린다. 그 단어만 빼면 실제로 세 가지를 모두 받을 수 있는지는 여전히 알 수 없다. 그래서 문구를 검사하는 단계와 사람이 원고를 승인하는 단계를 따로 뒀다."
+        ]
+      ]
+    ],
+    "en": {
+      "title": "When Approval Expires",
+      "excerpt": "An article is scheduled for tomorrow morning. Tonight someone changes the headline.",
+      "body": "Imagine approving “Three things to check before booking.” Someone schedules it, then changes the headline to “Three things every booking guarantees.” The body hasn’t changed at all.",
+      "sections": [
+        [
+          "Starting a batch of drafts",
+          [
+            "In the IRIX blog prototype, staff choose a client and enter up to ten keywords. Familiar topics return sample copy. New topics get a template with blanks. AI generation and external publishing are still disconnected.",
+            "With several drafts open, it’s easy to lose track of which ones need attention. Each draft shows outstanding checks, approval and a simulated schedule."
+          ]
+        ],
+        [
+          "Saving unchanged copy keeps the schedule",
+          [
+            "Clearing the schedule on every save would penalize anyone who opened a draft to read it and hit Save out of habit. I compare the new title and body with the stored text first.",
+            "If both match, nothing changes. Editing even one character clears approval and the scheduled time. Deleting a zero in a price might fix a typo or change the offer. The program can’t tell."
+          ]
+        ],
+        [
+          "Testing a duplicate alongside its original",
+          [
+            "I checked what happens when a scheduled draft is copied for the same client. The original keeps its schedule. The duplicate gets flagged. Editing the original then clears its approval and date.",
+            "The Korean wording in my opening example includes a term the checker flags as an absolute claim. Removing that word tells us nothing about whether the customer gets all three things. A person still has to check the offer."
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "path": "projects/irix-journal/",
+    "category": "Projects",
+    "tag": "IRIX",
+    "series": {
+      "id": "irix",
+      "part": 3
+    },
+    "published": true,
+    "art": "irix-journal",
+    "title": "같은 향, 다른 첫 문장",
+    "excerpt": "한쪽 글은 오렌지를 자르는 소리로 시작하고, 다른 글은 두 향 중 하나를 골라 준다.",
+    "body": "IRIX에서 블로그 원고를 자동으로 만들려면 먼저 어떤 글을 받고 싶은지 정해야 했다. 향을 다루는 브랜드의 기존 사진을 놓고 영문 에세이 다섯 편과 가이드 다섯 편을 만들어 봤다.",
+    "sections": [
+      [
+        "오렌지를 자르는 아침과 향을 고르는 오후",
+        [
+          "에세이 한 편은 아침 식탁에서 시작한다. 오렌지를 반으로 가르고 접시 두 개에 나눈다. 아침에 맡은 냄새가 집을 나설 때 다시 떠오르고, 그때 향이 등장한다.",
+          "같은 향을 소개하는 가이드에서는 첫 문단에 레몬과 오렌지 쪽이 좋은지, 따뜻한 장미 향 쪽이 좋은지부터 적었다. 두 제품 사이에서 고르는 사람에게 아침 식탁 이야기를 먼저 읽게 할 이유가 없었다."
+        ]
+      ],
+      [
+        "두 원고를 실제 지면에 나란히 올렸다",
+        [
+          "로컬 미리보기에서 한 편씩 읽거나 두 편을 나란히 볼 수 있게 했다. 왼쪽과 오른쪽에 놓인 글을 바꾸고, 같은 사진이 어느 문장 다음에 나오는지도 비교할 수 있다.",
+          "내가 비교하고 싶었던 건 제품 이름이 처음 나오는 위치였다. 가이드에서는 이름을 늦게 알려줄수록 앞에서 읽은 특징이 어느 쪽에 해당하는지 되짚어야 한다. 에세이는 식탁에 앉기도 전에 제품 이름부터 나오면 뒤의 장면이 광고 문구처럼 읽힌다."
+        ]
+      ],
+      [
+        "키워드보다 먼저 적어둘 질문",
+        [
+          "지금 편집 기준에는 글마다 독자가 결정할 일을 한 문장으로 적어보자는 항목이 있다. 예를 들어 ‘프로필 촬영’과 ‘사원증 사진’은 다른 검색어다. 그런데 둘 다 같은 사진을 써도 되는지 묻는다면, 사진 한 장 위에 두 규격의 잘리는 영역을 겹쳐 보여주는 글 한 편이면 된다.",
+          "열 편은 로컬 미리보기에서 멈췄다. 아직 IRIX에서 이 판단을 자동으로 내리지는 않는다. 다음에 작성 화면을 고친다면 키워드를 입력하는 칸 옆에 짧은 질문을 하나 두고 싶다. “이 글을 읽고 나면 무엇을 고를 수 있나요?”"
+        ]
+      ]
+    ],
+    "en": {
+      "title": "One Scent, Two Openings",
+      "excerpt": "One piece opens in a kitchen. The other helps someone choose between two fragrances.",
+      "body": "Before asking IRIX to produce drafts, I wanted examples of what I would actually like to read. I put together five short essays and five guides in English using existing photography from a fragrance brand.",
+      "sections": [
+        [
+          "An orange at breakfast and a choice at the counter",
+          [
+            "One essay starts at a kitchen table. An orange is cut in half and shared between two plates. The scent comes back as someone leaves the house. That’s when the fragrance enters the story.",
+            "The guide introduces the same scent by asking readers to choose between lemon softened by orange and a warmer rose. Someone weighing two options shouldn’t have to sit through breakfast first."
+          ]
+        ],
+        [
+          "Putting two pieces side by side",
+          [
+            "I built a local preview to read one piece at a time or compare two. I could swap the columns and see where a photograph landed in relation to the copy.",
+            "I wanted to see when each piece first named the product. Delay the names in a guide and readers have to go back to match descriptions to products. Put the product name before breakfast in the essay and the scene starts to read like an ad."
+          ]
+        ],
+        [
+          "The question before the keyword",
+          [
+            "The editorial notes now ask what a reader needs to decide. “Profile photography” and “employee ID photos” are two search terms. If both readers want to know whether they can use the same picture, one article showing both crops on a single photograph could answer them.",
+            "The ten pieces stayed in the local preview. IRIX doesn’t make that editorial decision automatically. The next field I’d like to try beside the keyword box is a question: “What can someone choose after reading this?”"
+          ]
+        ]
+      ]
+    }
   }
 ];

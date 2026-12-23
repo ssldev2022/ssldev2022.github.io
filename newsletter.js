@@ -24,7 +24,8 @@ function initializeNewsletter(root) {
  const heading=root.querySelector('.project-head');heading.hidden=!projects;
  if(projects){
  const entries=newsletterPosts.filter(p=>p.category==='Projects'&&p.published).sort((a,b)=>a.series.part-b.series.part);
- if(!tag)tag=entries[0].tag;
+ if(!tag)tag=entries.find(x=>x.series.id===new URLSearchParams(location.search).get('project'))?.tag||entries[0].tag;
+ const u=new URL(location.href);u.searchParams.set('project',entries.find(x=>x.tag===tag).series.id);history.replaceState(null,'',u);
  const group=entries.filter(p=>p.tag===tag);
  heading.innerHTML='<strong>'+tag+(ko?' 플레이리스트':' playlist')+'</strong><a href="/'+group[0].path+'">'+(ko?'1편부터 읽기 →':'Start at part 1 →')+'</a>';
  root.querySelectorAll('[data-nl-tag]').forEach(b=>b.textContent='☷  '+b.dataset.nlTag+' · '+entries.filter(x=>x.tag===b.dataset.nlTag).length)
@@ -32,7 +33,7 @@ function initializeNewsletter(root) {
  
   const localizedPosts=newsletterPosts.map(p=>window.portfolioLanguage==='en'?{...p,...p.en}:p);
   const filtered=localizedPosts.filter(p=>(activeTab==='projects'?p.category==='Projects':p.category!=='Projects')&&(category==='전체'||p.category===category)&&(!tag||p.tag===tag)&&(`${p.title} ${p.excerpt} ${p.category} ${p.tag}`.toLowerCase().includes(query)));
-  if(projects)filtered.sort((a,b)=>a.series.part-b.series.part);root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<div class="nl-post"><a href="${p.path}" class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}"><span class="nl-post-category">${p.category}${p.series&&projects?` · ${p.tag} ${window.portfolioLanguage==='en'?'series · Part '+p.series.part:'시리즈 · '+p.series.part+'편'}`:''}</span><strong>${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta">${p.published ? (window.portfolioLanguage==='en'?'Published':'발행됨') : translateCopy('초안 · 발행 전')} <span>·</span> #${p.tag}</span></a><div class="nl-art note-art" style="background-image:url(/note-${p.art}.svg?v=art4)"><a href="${p.path}" tabindex="-1" aria-hidden="true"></a><button class="series-label" data-series="${p.tag}" aria-pressed="${tag===p.tag}" aria-label="${p.tag} ${window.portfolioLanguage==='ko'?'시리즈 모아보기':'series'}"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2h15v2H0zM0 7h9v2H0zM0 12h7v2H0zM11 7l5 4-5 4z"/></svg>${p.tag} / ${String(p.series.part).padStart(2,'0')}</button></div></div>`).join('');
+  if(projects)filtered.sort((a,b)=>a.series.part-b.series.part);root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<div class="nl-post"><a href="${p.path}" class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}">${projects?'':'<span class="nl-post-category">'+p.category+'</span>'}<strong>${projects?'#'+p.series.part+'. ':''}${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta"><span class="publish-tag">${p.published?(ko?'발행됨':'Published'):translateCopy('초안 · 발행 전')}</span><span class="topic-tag">#${p.tag}</span></span></a><div class="nl-art note-art" style="background-image:url(/note-${p.art}.svg?v=art4)"><a href="${p.path}" tabindex="-1" aria-hidden="true"></a><button class="series-label" data-series="${p.tag}" aria-pressed="${tag===p.tag}" aria-label="${p.tag} ${window.portfolioLanguage==='ko'?'시리즈 모아보기':'series'}"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2h15v2H0zM0 7h9v2H0zM0 12h7v2H0zM11 7l5 4-5 4z"/></svg>${p.tag} / ${String(p.series.part).padStart(2,'0')}</button></div></div>`).join('');
   root.querySelector('.nl-empty').hidden=filtered.length>0;
   root.querySelector('.nl-results').textContent=window.portfolioLanguage==='en'?`${filtered.length} post${filtered.length===1?'':'s'}`:`${filtered.length}개의 글`;
   root.querySelectorAll('[data-nl-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nlCategory===category)));
@@ -54,7 +55,7 @@ function initializeNewsletter(root) {
  root.querySelectorAll('[data-nl-tab]').forEach(b=>b.addEventListener('click',()=>{
   root.querySelectorAll('[data-nl-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
   activeTab=b.dataset.nlTab;
-  const url=new URL(location.href);url.searchParams.set('tab',activeTab);history.replaceState(null,'',url);
+  const url=new URL(location.href);url.searchParams.set('tab',activeTab);if(activeTab!=='projects')url.searchParams.delete('project');history.replaceState(null,'',url);
   const about=activeTab==='about';panel.hidden=about;author.hidden=!about;
   root.querySelectorAll('[data-nl-category]').forEach(c=>{c.hidden=activeTab==='projects'?c.dataset.nlCategory!=='전체'&&c.dataset.nlCategory!=='Projects':c.dataset.nlCategory==='Projects';});
   category='전체';tag='';query='';input.value='';render();
