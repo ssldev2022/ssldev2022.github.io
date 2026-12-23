@@ -12,7 +12,7 @@ box.innerHTML='<summary><svg aria-hidden="true" width="16" height="16" viewBox="
 for(const p of items){
 const here=p===current,row=document.createElement(here?'div':'a');
 if(here)row.setAttribute('aria-current','page');else row.href='/'+p.path;
-row.innerHTML='<b>'+(here?'▶':String(p.series.part).padStart(2,'0'))+'</b><img alt="" src="/note-'+p.art+'.svg?v=3"><span>'+(here?'<em>'+(ko?'읽는 중':'Reading now')+'</em>':'')+title(p)+'</span>';
+row.innerHTML='<b>'+(here?'▶':String(p.series.part).padStart(2,'0'))+'</b><img alt="" src="/note-'+p.art+'.svg?v=art4"><span>'+(here?'<em>'+(ko?'읽는 중':'Reading now')+'</em>':'')+title(p)+'</span>';
 box.querySelector('nav').append(row)
 }
 root.classList.add('with-series');
