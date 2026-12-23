@@ -277,7 +277,11 @@ const portfolioPosts = [
         ]
       ]
     },
-    "published": true
+    "published": true,
+    "series": {
+      "id": "ai",
+      "part": 1
+    }
   },
   {
     "path": "reflections/making-importance-understood/",
@@ -347,6 +351,10 @@ const portfolioPosts = [
         ]
       ]
     },
-    "published": true
+    "published": true,
+    "series": {
+      "id": "hci",
+      "part": 1
+    }
   }
 ];

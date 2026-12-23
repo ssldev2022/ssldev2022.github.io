@@ -20,16 +20,22 @@ function initializeNewsletter(root) {
  function render(){view();
   const localizedPosts=newsletterPosts.map(p=>window.portfolioLanguage==='en'?{...p,...p.en}:p);
   const filtered=localizedPosts.filter(p=>(activeTab==='projects'?p.category==='Projects':p.category!=='Projects')&&(category==='전체'||p.category===category)&&(!tag||p.tag===tag)&&(`${p.title} ${p.excerpt} ${p.category} ${p.tag}`.toLowerCase().includes(query)));
-  root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<a class="nl-post" href="${p.path}"><span class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}"><span class="nl-post-category">${p.category}${p.series?` · Brixcon ${window.portfolioLanguage==='en'?'series · Part '+p.series.part:'시리즈 · '+p.series.part+'편'}`:''}</span><strong>${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta">${p.published ? (window.portfolioLanguage==='en'?'Published':'발행됨') : translateCopy('초안 · 발행 전')} <span>·</span> #${p.tag}</span></span><span class="nl-art note-art" style="background-image:url(/note-${p.art}.svg)" aria-hidden="true"></span></a>`).join('');
+  root.querySelector('.nl-posts').innerHTML=filtered.map(p=>`<div class="nl-post"><a href="${p.path}" class="nl-post-copy" lang="${p.contentLanguage || window.portfolioLanguage}"><span class="nl-post-category">${p.category}${p.tag==="Brixcon"?` · Brixcon ${window.portfolioLanguage==='en'?'series · Part '+p.series.part:'시리즈 · '+p.series.part+'편'}`:''}</span><strong>${p.title}</strong><span class="nl-excerpt">${p.excerpt}</span><span class="nl-post-meta">${p.published ? (window.portfolioLanguage==='en'?'Published':'발행됨') : translateCopy('초안 · 발행 전')} <span>·</span> #${p.tag}</span></a><div class="nl-art note-art" style="background-image:url(/note-${p.art}.svg?v=3)"><a href="${p.path}" tabindex="-1" aria-hidden="true"></a><button class="series-label" data-series="${p.tag}" aria-pressed="${tag===p.tag}" aria-label="${p.tag} ${window.portfolioLanguage==='ko'?'시리즈 모아보기':'series'}"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2h15v2H0zM0 7h9v2H0zM0 12h7v2H0zM11 7l5 4-5 4z"/></svg>${p.tag} / ${String(p.series.part).padStart(2,'0')}</button></div></div>`).join('');
   root.querySelector('.nl-empty').hidden=filtered.length>0;
   root.querySelector('.nl-results').textContent=window.portfolioLanguage==='en'?`${filtered.length} post${filtered.length===1?'':'s'}`:`${filtered.length}개의 글`;
   root.querySelectorAll('[data-nl-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nlCategory===category)));
-  root.querySelectorAll('[data-nl-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nlTag===tag)));
+  root.querySelectorAll('[data-nl-tag]').forEach(b=>{b.hidden=!localizedPosts.some(p=>p.tag===b.dataset.nlTag&&(p.category==='Projects')===(activeTab==='projects'));b.setAttribute('aria-pressed',String(b.dataset.nlTag===tag))});
   root.querySelector('.nl-shell').lang=window.portfolioLanguage;
   translateInterface(root);
  }
  root.querySelectorAll('[data-nl-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.nlCategory;render();}));
  root.querySelectorAll('[data-nl-tag]').forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.nlTag?'':b.dataset.nlTag;render();}));
+ posts.addEventListener('click',e=>{
+  const b=e.target.closest('[data-series]');if(!b)return;
+  const selected=b.dataset.series;
+  tag=tag===selected?'':selected;category='전체';query='';input.value='';render();
+  root.querySelector('[data-nl-tag="'+selected+'"]')?.focus({preventScroll:true});
+ });
  const input=root.querySelector('.nl-search input');
  input.addEventListener('input',()=>{query=input.value.trim().toLowerCase();render();});
  root.querySelector('.nl-search').addEventListener('submit',e=>{e.preventDefault();query=input.value.trim().toLowerCase();render();});
