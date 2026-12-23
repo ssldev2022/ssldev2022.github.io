@@ -1,5 +1,74 @@
 const portfolioPosts = [
   {
+    "path": "projects/brixcon-v3/",
+    "category": "Projects",
+    "tag": "Brixcon",
+    "series": {
+      "id": "brixcon",
+      "part": 3
+    },
+    "published": true,
+    "art": "calendar",
+    "title": "수정의 조건",
+    "excerpt": "내가 일정을 열어 둔 사이에 다른 사람이 날짜를 바꿨다면, 내 저장 버튼은 어떻게 작동해야 할까?",
+    "body": "월요일 오전 9시로 잡힌 검사를 10시로 미루려고 일정을 열었다고 하자. 그사이 사무실에서 검사 날짜를 화요일로 바꾼다. 내 화면에는 아직 월요일이라고 적혀 있다.",
+    "sections": [
+      [
+        "두 사람이 고친 일정을 한 번에 저장하지 않는다",
+        [
+          "내가 원한 건 한 시간 늦추는 일이다. 그런데 화면에 보이는 대로 월요일 10시를 저장하면 사무실에서 바꾼 날짜가 사라진다. 시간만 떼어 화요일 10시에 붙이면 어떨까. 화요일에도 한 시간 늦춰야 하는지는 아직 아무도 모른다.",
+          "Brixcon에서는 기존 Google Calendar를 웹에서도 편집할 수 있게 했다. 두 곳에서 같은 일정을 열 수 있으니 저장할 때 내가 처음 본 일정이 지금도 그대로인지 확인한다.",
+          "Google Calendar는 일정이 바뀌면 ETag라는 값도 바꾼다. 일정을 열 때 받은 값을 수정 요청에 함께 보낸다. 값이 다르면 저장을 멈추고 최신 일정을 다시 볼 수 있게 했다. 화요일 일정에도 10시가 맞는지는 그때 결정한다."
+        ]
+      ],
+      [
+        "금요일 하루를 달력에 넣으려면 토요일이 필요하다",
+        [
+          "종일 일정에는 또 다른 문제가 있다. 화면에서 금요일부터 금요일까지 선택하면 하루다. Google Calendar는 종료 날짜를 일정에 포함하지 않는다. 금요일 하루를 저장하려면 시작일은 금요일, 종료일은 토요일이어야 한다.",
+          "웹에서 고른 마지막 날에 하루를 더해 보내고, 다시 열 때는 하루를 뺀다. 이 처리는 종일 일정에만 적용한다. 반복 일정은 이번 편집 범위에서 빼고 Google Calendar에서 직접 고치도록 했다."
+        ]
+      ],
+      [
+        "검사 순서가 바뀌면 첨부파일을 어디에 둘까",
+        [
+          "한 현장의 두 번째 검사에 사진을 첨부했다고 하자. 첫 번째 검사를 지우면 두 번째 검사가 첫 번째로 올라온다. 파일을 목록의 두 번째 칸에 그대로 두면 엉뚱한 검사에 사진이 붙을 수 있다.",
+          "날짜나 메모까지 바뀌어 어느 검사에 붙였는지 확신할 수 없을 때는 그 현장의 보관함에서 파일을 찾을 수 있게 했다. 검사 한 건과의 연결을 놓쳐도 어느 현장의 사진인지까지 잃을 필요는 없다.",
+          "첫 버전에서 촬영일을 읽을 수 없는 사진은 원래 폴더에 뒀다. 이번에는 사진을 어느 검사에 붙일지 결정하는 자리에서 같은 고민을 했다."
+        ]
+      ]
+    ],
+    "en": {
+      "title": "Before Saving",
+      "excerpt": "What should happen if someone changes the date while I’m editing the time?",
+      "body": "Suppose I open a Monday 9 a.m. inspection to move it to 10. While I’m editing, someone in the office reschedules it for Tuesday. My screen still says Monday.",
+      "sections": [
+        [
+          "When two people edit the same event",
+          [
+            "Saving Monday at 10 would undo the date change. Merging my time into Tuesday sounds helpful, but nobody has decided whether Tuesday’s inspection should move back an hour.",
+            "I added editing to the web app while keeping the existing construction calendar in Google Calendar. People can edit the same event in either place.",
+            "I send the event’s original ETag with the update. If the event has changed, the write stops. I can load the latest schedule and decide whether 10 still makes sense for Tuesday."
+          ]
+        ],
+        [
+          "Why a Friday inspection ends on Saturday",
+          [
+            "The web form includes the last day I select. Google Calendar excludes the end date for an all-day event. A one-day Friday inspection starts on Friday and ends on Saturday in the calendar data.",
+            "I add a day when saving and subtract it when reopening the form. That conversion only applies to all-day events. Recurring events stay in Google Calendar for editing."
+          ]
+        ],
+        [
+          "Where photos go when the inspection list changes",
+          [
+            "Imagine attaching a photo to the second inspection on a job site. Delete the first inspection and the second moves up. Keeping the photo in slot two could attach it to a different inspection.",
+            "If changes to the date, notes or order make the match uncertain, the file remains available in the site archive. I can still identify the site even when I can’t identify the inspection.",
+            "In the first version, I left photos with missing capture dates in their original folders. This time, the same question came up when deciding which inspection a photo belonged to."
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "path": "projects/brixcon-v2/",
     "category": "Projects",
     "tag": "Brixcon",
